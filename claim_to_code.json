@@ -1,0 +1,865 @@
+{
+  "context": {
+    "title": "Robotic orbital decompression with embodied AI to preserve binocular vision in thyroid eye disease",
+    "source_sha256": "514ed18265d7159764ee342df6642f10355c6249cf525031fa1a7cdcfdd8286c",
+    "version": "2026-12-15 pre-enrolment protocol, §3.12 p9",
+    "project_name": [
+      "ted_bsv",
+      "p1 title and §2 p2 study acronym",
+      "HIGH"
+    ],
+    "supplement": [
+      "Appendix A, pp17–20, embedded in manuscript. No separate S1 found. S1 described as reviewer material on p10.",
+      "HIGH"
+    ],
+    "domain": [
+      "Thyroid eye disease, binocular function after balanced orbital decompression",
+      "§3.1–3.5",
+      "HIGH"
+    ],
+    "framework": [
+      "Ridge regressions specified. PyTorch, NumPy and SciPy are engineering choices.",
+      "§3.5 pp5–6",
+      "HIGH"
+    ],
+    "venue": [
+      "npj Digital Medicine, PDF subject only, publication status unknown",
+      "PDF metadata",
+      "MEDIUM"
+    ],
+    "datasets": [
+      {
+        "name": "Table 6 design inputs",
+        "version": "2026-12-15, p15 Table 6",
+        "license": "no standalone data licence stated",
+        "access": "embedded numerical assumptions",
+        "fields": "Two assumed risks, margin, standard deviation and assumed difference. No participant-level observations.",
+        "metadata": "code/design/table6.json",
+        "inputs": "code/design/planning.csv"
+      },
+      {
+        "name": "retrospective conventional care, independent centre and later test",
+        "version": null,
+        "license": "not supplied",
+        "access": "restricted, §3.5, §3.12"
+      },
+      {
+        "name": "matched replicas, silent encounters, reader ratings, pilot and definitive trial",
+        "version": null,
+        "license": "not supplied",
+        "access": "planned, no participant dataset released, pp6–10"
+      }
+    ],
+    "compute_target": [
+      "COMPUTE_NOT_REPORTED",
+      "§3.5",
+      "For a dense n by p matrix in float64, raw predictors require 8np bytes. Two affine fits store 16(p+1) coefficient bytes. No upper bound for n, storage or wall time is provided."
+    ],
+    "training": [
+      "§3.5 pp5–6 specifies nested preprocessing and penalty tuning. No batch, optimiser, iteration count, learning rate, seed, precision, scheduler, gradient clipping, EMA, hardware or split date specified.",
+      "HIGH"
+    ],
+    "extra_signals": [
+      "Permissions and stage-specific governance are defined in §3.12. The scope of Supplementary Code S1 is given on page 10."
+    ]
+  },
+  "scope": "Protocol methods, source locations and implementation choices. Table 6 and Appendix A have direct numerical checks.",
+  "claims": [
+    {
+      "id": "published_inputs",
+      "location": "Data availability p9, Supplementary Code S1 description p10, Table 6 p15",
+      "claim": "The only numerical inputs supplied for analysis are eight planning scenarios. No participant dataset is reported. Read control and assisted percentages in that order and preserve signed differences.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/table6.py",
+          "symbols": [
+            "paper_rows",
+            "read_protocol",
+            "check_published",
+            "planning_input"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/archive.py",
+          "symbols": [
+            "read_records"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/__main__.py",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "file": "code/checks/test_capacity.py",
+          "symbols": [
+            "test_registered_inputs"
+          ]
+        }
+      ],
+      "scope_and_engineering_choices": "Document and CSV digests bind the supplied protocol version to its planning rows. The clinical data path uses separate participant records. Printed sample sizes and durations never enter training or sample-size calculation."
+    },
+    {
+      "id": "screening",
+      "location": "§3.1 p4, Tables 1–2 p13, A4 p19",
+      "claim": "Record the consecutive flow, technology exclusions and site characteristics including laterality and baseline function.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/visits.py",
+          "symbols": [
+            "screening_flow"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/profiles.py",
+          "symbols": [
+            "profiles",
+            "baseline_characteristics"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Pseudonymous input only. Sites establish completeness of their consecutive logs."
+    },
+    {
+      "id": "phenotype",
+      "location": "§3.2 p4, Table 2 p13",
+      "claim": "Require adult age, activity below 3, six months of stable findings and thyroid status, two concordant primary and eccentric examinations and clinical exclusions.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/records.py",
+          "symbols": [
+            "Screening",
+            "Response.binocular",
+            "Gaze"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/visits.py",
+          "symbols": [
+            "exclusions",
+            "concordance",
+            "phenotype"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Angles and array must match exactly. Clinical contraindications enter as adjudicated fields."
+    },
+    {
+      "id": "allocation",
+      "location": "§3.3 p5, Tables 1,7,A4,A6",
+      "claim": "One assignment for both intended eyes. Baseline lock precedes release. Keep assignment separate from actual receipt and takeover.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/records.py",
+          "symbols": [
+            "Allocation",
+            "Person",
+            "verify_cohort"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/governance.py",
+          "symbols": [
+            "AccessReview.breaches"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Audits recorded allocation only. Concealed variable block allocation and actual masking are external responsibilities."
+    },
+    {
+      "id": "action_log",
+      "location": "§3.4 p5, Table 3 p14",
+      "claim": "Review frozen plan, changes and linked timestamps for observed deviation, decision, action and remeasurement. A missing action does not imply rejection.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/governance.py",
+          "symbols": [
+            "ActionRecord.classification",
+            "SessionAudit.deficiencies",
+            "session_audit"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Offline review of supplied logs. No control, recommendation, live display or intervention."
+    },
+    {
+      "id": "historical",
+      "location": "§3.5 pp5–6",
+      "claim": "Establish assessability before fitting. Retain missing records for coverage, dates, scanner and protocol counts.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/predictors.py",
+          "symbols": [
+            "feasibility",
+            "examples"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/lockbook.py",
+          "symbols": [
+            "acquisition_audit"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/validation.py",
+          "symbols": [
+            "coverage",
+            "validation_study"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Assumes verified conventional-care eligibility and preoperative measurements supplied by sites. Missing historical plans stay in coverage denominators and outside every fit. No observed historical data were supplied."
+    },
+    {
+      "id": "tiers",
+      "location": "§3.5 pp5–6",
+      "claim": "Compare clinical, index-orbit CT, bilateral CT and binocular motion features with a common cohort per outcome. Choose the planned unilateral eye or greater baseline proptosis, right on ties.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/predictors.py",
+          "symbols": [
+            "index_side",
+            "features",
+            "imaging",
+            "movements"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/records.py",
+          "symbols": [
+            "Anatomy",
+            "Motion"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Regional CT scalars and nine measurements per eye, right minus left differences, index plus contralateral ordering and zero coding of unplanned extents are engineering choices. No raw image extractor specified."
+    },
+    {
+      "id": "split",
+      "location": "§3.5 p6",
+      "claim": "Keep individuals intact, isolate one independent centre and a later period at development centres. Refit needs a fresh test set.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/predictors.py",
+          "symbols": [
+            "partition",
+            "inner_folds"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/lockbook.py",
+          "symbols": [
+            "freeze_summary",
+            "common_coverage"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "One nested record per participant. External site takes precedence. Prior test reuse can only be checked against supplied history."
+    },
+    {
+      "id": "regularisation",
+      "location": "§3.5 p6",
+      "claim": "Estimate composite probability by ridge logistic regression and mean reduction by ridge linear regression.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/shrinkage.py",
+          "symbols": [
+            "Ridge.forward",
+            "Ridge.objective",
+            "Ridge.curvature",
+            "fit"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/parallel.py",
+          "symbols": [
+            "FoldObjective"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/diagnostics.py",
+          "symbols": [
+            "coefficient_check"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Engineering normalisation uses mean Bernoulli loss or half mean squared error plus half lambda times squared slopes. Intercept excluded. Full-batch Newton updates with backtracking."
+    },
+    {
+      "id": "selection",
+      "location": "§3.5 p6",
+      "claim": "Estimate preprocessing, missing-predictor replacement and penalty entirely inside development training folds.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/predictors.py",
+          "symbols": [
+            "Scaling.fit",
+            "Scaling.apply"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/shrinkage.py",
+          "symbols": [
+            "train_ridge",
+            "FitState.save",
+            "FitState.load"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/diagnostics.py",
+          "symbols": [
+            "scaling_review"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Engineering choices include median fill, training-fold z scores, zeroing inactive columns, seeded folds, minimum pooled squared validation error and a development residual quantile for interval radius."
+    },
+    {
+      "id": "metrics",
+      "location": "§3.5 p6",
+      "claim": "Risk calibration, Brier and ROC area. Reduction MAE, signed error, calibration and interval coverage. Paired participant intervals and error strata by centre, scanner, restriction and period.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/scores.py",
+          "symbols": [
+            "auc",
+            "calibration_terms",
+            "curve",
+            "Scored.errors",
+            "differences",
+            "paired_calibration",
+            "subgroup_scores"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/validation.py",
+          "symbols": [
+            "evaluate_cohort"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Prediction minus observation. Equal-frequency curve bins, logit recalibration, linear reduction calibration and percentile intervals are engineering choices. Degenerate draws are counted separately."
+    },
+    {
+      "id": "increment",
+      "location": "§3.5 p6, Table 3 p14",
+      "claim": "External upper 95% limit of movement minus bilateral CT Brier change below zero, improved calibration and concordant temporal findings.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/validation.py",
+          "symbols": [
+            "incremental_review"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/review_limits.py",
+          "symbols": [
+            "model_limits",
+            "stage_evidence"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "No clinical thresholds supplied. Direction in the temporal cohort is a diagnostic. Independent review is also required."
+    },
+    {
+      "id": "replicas",
+      "location": "§3.6 p6",
+      "claim": "Thirty source-matched pairs, fixed surgeon, platform and plan. Compare mean absolute surface distances and resample sources. Require negative upper difference bound.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/comparisons.py",
+          "symbols": [
+            "Replica.distance",
+            "phantom",
+            "challenge_report"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Input consists of independent regional distances and area weights. Acquisition and physical testing remain external."
+    },
+    {
+      "id": "silent",
+      "location": "§3.6 p6",
+      "claim": "Measure availability, timeliness and paired delay before the decision in isolated conventional-care encounters. Check calibration on follow-up.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/comparisons.py",
+          "symbols": [
+            "Silent.ready",
+            "silent_report"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Inputs are previously recorded aggregate-study measurements. Temporal equality is not early."
+    },
+    {
+      "id": "reader",
+      "location": "§3.6 pp6–7",
+      "claim": "Compare unaided, aided and frozen estimates. Resample readers and cases, report deterioration and ties, missing estimates, review time and confidence.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/comparisons.py",
+          "symbols": [
+            "reader_report",
+            "crossed_interval",
+            "rating_errors"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/review_limits.py",
+          "symbols": [
+            "interaction_limits"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Requires both presentation orders and a positive washout. Product bootstrap weights and complete triplets per metric are engineering choices."
+    },
+    {
+      "id": "composite",
+      "location": "§3.7 p7, Table 4 p14",
+      "claim": "Either documented component establishes an event. Both must be absent to exclude it. Unsafe, inconclusive or incomplete evidence remains unknown.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/records.py",
+          "symbols": [
+            "Response.binocular"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/endpoints.py",
+          "symbols": [
+            "Components.composite",
+            "treatment",
+            "qualifying",
+            "assess"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Same-day therapy needs relative timing for the visit cutoff. Calendar day 180 is inclusive for the common cutoff."
+    },
+    {
+      "id": "position",
+      "location": "§3.7 p7, Table 4 p14",
+      "claim": "Mean of three comparable readings per eye at baseline minus follow-up. Average across all originally intended eyes. Never substitute a unilateral value for an incomplete pair.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/records.py",
+          "symbols": [
+            "Hertel.mean",
+            "Hertel.comparable"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/endpoints.py",
+          "symbols": [
+            "change",
+            "Outcome.position_change",
+            "Outcome.asymmetry",
+            "EyeChange.classification"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Asymmetry is the absolute difference between postoperative positions. Missing bilateral eye changes remain missing until linked completion."
+    },
+    {
+      "id": "windows",
+      "location": "§3.8 p7, Table 5 p15",
+      "claim": "Use the scheduled day as origin, last complete locked baseline and closest in-window visit, earlier on ties. Follow-up includes early, day 7, months 1, 3, 6 and 12.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/visits.py",
+          "symbols": [
+            "baseline",
+            "select",
+            "schedule"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/governance.py",
+          "symbols": [
+            "visit_inventory"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Baseline completeness uses a conclusive primary response and planned-eye readings. Within 24 hours uses the last recorded elapsed hour."
+    },
+    {
+      "id": "function",
+      "location": "§3.8 p7",
+      "claim": "Separate diplopia, rescue, overlap and cross-visit symptoms. Keep questionnaire domains, field fraction, ductions, deviation and target attainment separate.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/endpoints.py",
+          "symbols": [
+            "component_report",
+            "persistence"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/trial.py",
+          "symbols": [
+            "secondary",
+            "adjusted_secondary",
+            "risk_difference"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Scores enter as previously scored fields. Exploratory complete-pair ANCOVA with HC3 and unadjusted binary risk differences with Wald intervals."
+    },
+    {
+      "id": "safety",
+      "location": "§3.8 p7, Tables 7,A3,A4",
+      "claim": "Count people affected separately from events by assignment and actual exposure. Record unresolved harm and selection for imaging.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/oversight.py",
+          "symbols": [
+            "Surveillance",
+            "harm_counts",
+            "safety_summary",
+            "incident_audit"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "No live monitoring. Independent safety actions, record retention and follow-up beyond the observation period are external."
+    },
+    {
+      "id": "event_size",
+      "location": "§3.9 p8, Table 6 p15",
+      "claim": "One-sided alpha 0.025 and marginal power 0.95. Use pooled null and separate alternative variances with no continuity correction for the binary endpoint.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/capacity.py",
+          "symbols": [
+            "requirements",
+            "Design.inflate"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "file": "code/checks/test_capacity.py",
+          "symbols": [
+            "test_table_six",
+            "test_proposition"
+          ]
+        }
+      ],
+      "scope_and_engineering_choices": "The eight rows supply the assumptions. The four printed output columns serve only as references for comparison."
+    },
+    {
+      "id": "eq1",
+      "location": "§3.9 p8, Eq. (1), Table 6 p15",
+      "claim": "ceil(2 sigma² (z0.975 + z0.95)² / (Delta + d)²) per group, with positive Delta + d. Inflate each rounded count by dividing by 0.90 and rounding up.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/capacity.py",
+          "symbols": [
+            "Scenario",
+            "requirements",
+            "enrolment"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "file": "code/checks/test_capacity.py",
+          "symbols": [
+            "test_table_six"
+          ]
+        }
+      ],
+      "scope_and_engineering_choices": "The 0.5 mm planning margin is illustrative and never silently used for trial decisions."
+    },
+    {
+      "id": "minimum",
+      "location": "Appendix A p17, Proposition 1, Table 6",
+      "claim": "Double the larger inflated per-arm constraint. Bound joint type I error by 0.025 and joint power below by 0.90. Compare with recruitment capacity.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/capacity.py",
+          "symbols": [
+            "Design.capacity",
+            "Design.bounds",
+            "enrolment",
+            "planning_table"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "file": "code/checks/test_capacity.py",
+          "symbols": [
+            "test_table_six",
+            "test_proposition"
+          ]
+        }
+      ],
+      "scope_and_engineering_choices": "The bound does not assume independence. Recruitment excludes ramp-up and final follow-up."
+    },
+    {
+      "id": "itt",
+      "location": "§3.10 p8, Table 7 p16, Table A5 p20",
+      "claim": "Analyse by assignment. Exclude major specified violations for adherence while retaining necessary takeover. Standardise logistic risk over the same participants, with centre, planned laterality and deviation.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/contrasts.py",
+          "symbols": [
+            "designs",
+            "standardise",
+            "identifiable",
+            "binary_contrast"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/records.py",
+          "symbols": [
+            "Allocation.adherent"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/trial.py",
+          "symbols": [
+            "primary"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/trial.py",
+          "symbols": [
+            "adherence_summary"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Adjusted contrasts are withheld when assignment cannot be separated from covariates."
+    },
+    {
+      "id": "variance",
+      "location": "§3.10 p8, Table 7 p16",
+      "claim": "Resample participants within centre and arm, use bias reduction on separation, report crude counts and risk ratio. Adjust reduction for centre, laterality, baseline mean and target with heteroscedasticity-robust variance.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/estimation.py",
+          "symbols": [
+            "fisher",
+            "logistic",
+            "stratified_samples",
+            "linear_effect"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/contrasts.py",
+          "symbols": [
+            "standard_error",
+            "crude",
+            "position_contrast"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Firth score correction and HC3 are engineering choices. Resample schedules are shared across imputations."
+    },
+    {
+      "id": "decision",
+      "location": "§3.10 p8, Table 7 p16",
+      "claim": "Upper risk-difference limit strictly below zero and lower reduction limit strictly above negative margin. Adherence support cannot rescue a failed joint test.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/contrasts.py",
+          "symbols": [
+            "decision",
+            "completed_contrasts"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "No definitive non-inferiority margin was supplied."
+    },
+    {
+      "id": "mar",
+      "location": "§3.10 p9, Table A5 p20",
+      "claim": "Complete ordinary missing components and eye-specific measurements jointly in 50 datasets, preserve observations and positives, reconstruct both outcomes and combine variances by Rubin rules.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/missingness.py",
+          "symbols": [
+            "linked_data",
+            "imputations",
+            "draw_binary",
+            "draw_position",
+            "Linked.reconstruct"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/estimation.py",
+          "symbols": [
+            "pool"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Engineering chained conditionals use logistic Laplace draws and regularised Gaussian regression of eye changes. One complete dataset suffices when nothing is missing. Site-supplied history auxiliaries must be consistent."
+    },
+    {
+      "id": "shifts",
+      "location": "§3.10 p9, Table A5 p20",
+      "claim": "Disadvantage assisted participants with unobserved outcomes. Identify the smallest tested shifts changing each decision.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/missingness.py",
+          "symbols": [
+            "shifted"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/trial.py",
+          "symbols": [
+            "tipping",
+            "primary"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Empirical odds tilting resamples linked draws for unknown events. Shift only imputed intended eyes. The finite grid and Pareto frontier are engineering choices."
+    },
+    {
+      "id": "catastrophe",
+      "location": "§3.10 p9, Table A5 p20",
+      "claim": "Keep measurable positions and documented rescue. Withhold confirmation for undefined outcomes. Count catastrophic harm as binary failure with worst ranks separately.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/trial.py",
+          "symbols": [
+            "catastrophic_summary",
+            "primary"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/endpoints.py",
+          "symbols": [
+            "assess"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Undefined flags come from adjudicators. If any primary outcome is undefined, summaries remain descriptive and no completion is attempted for that analysis."
+    },
+    {
+      "id": "other_sensitivity",
+      "location": "Tables 7,A5 pp16,20",
+      "claim": "Common rescue day, broad uncertain indications, repeat surgery as failure, leave-one-centre-out, surgeon nested in centre and baseline interactions.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/trial.py",
+          "symbols": [
+            "trial_analysis",
+            "influence",
+            "interactions"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/endpoints.py",
+          "symbols": [
+            "Outcome.attained"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Surgeon-within-centre fixed effects. Exploratory interactions use linear contrasts including the risk scale for binary outcomes."
+    },
+    {
+      "id": "pilot",
+      "location": "§3.11 p9, Table A2 p18",
+      "claim": "Separate 60-person four-centre pilot. Require 54 complete, 90% agreement, externally set activation minimum and 95% synchronisation, with all 30 assigned to assistance as denominator.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/oversight.py",
+          "symbols": [
+            "pilot",
+            "pilot_agreement",
+            "delivery",
+            "capacity_review"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Wilson proportions, bootstrap positive agreement and kappa. Unknown initial ratings receive no agreement credit in the full denominator. Independent capacity and safety decisions remain required."
+    },
+    {
+      "id": "lock",
+      "location": "§3.12 p9, Tables 7,A4,A6",
+      "claim": "Independent reconstruction of visit choice, component logic and participant eye summary. Adjudicator and permission checks before analysis.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/reconciliation.py",
+          "symbols": [
+            "independently_read",
+            "read_treatment",
+            "match_measurements",
+            "reconcile",
+            "adjudication_audit"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/__main__.py",
+          "symbols": [
+            "locked_audit"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Independent computational path. Human masked adjudication and an independent statistician remain necessary."
+    },
+    {
+      "id": "governance",
+      "location": "§3.12 p9, Appendix Tables A1,A3,A4,A6 pp17–20",
+      "claim": "Review version freeze, role separation, access, incident documentation and changes. A1 indexes reporting domains across the design.",
+      "implementation": [
+        {
+          "file": "code/ted_bsv/governance.py",
+          "symbols": [
+            "governance_review",
+            "amendments",
+            "StageReview.missing_evidence"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/forms.py",
+          "symbols": [
+            "form_schema"
+          ]
+        },
+        {
+          "file": "code/ted_bsv/archive.py",
+          "symbols": [
+            "read_records"
+          ]
+        }
+      ],
+      "tests": [],
+      "scope_and_engineering_choices": "Table A1 is a reporting index. Authorisations, registration, scheduled oversight and permitted clinical access cannot be certified from these files."
+    }
+  ]
+}

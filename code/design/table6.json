@@ -1,0 +1,18 @@
+{
+  "title": "Robotic orbital decompression with embodied AI to preserve binocular vision in thyroid eye disease",
+  "version": "2026-12-15",
+  "document_sha256": "514ed18265d7159764ee342df6642f10355c6249cf525031fa1a7cdcfdd8286c",
+  "page": 15,
+  "table": 6,
+  "kind": "planning_assumptions",
+  "rows": 8,
+  "participant_level": false,
+  "csv_sha256": "a9bf48c71370f5a598aec4e8b2498778415748ff88bea04edcea93c0627dbae2",
+  "units": {
+    "control": "probability",
+    "assisted": "probability",
+    "margin": "mm",
+    "sd": "mm",
+    "difference": "mm, assisted minus control"
+  }
+}

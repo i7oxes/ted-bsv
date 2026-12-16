@@ -1,0 +1,253 @@
+{
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "bytes": 72,
+      "path": ".dockerignore",
+      "sha256": "3cd4a8ac2625438c8ba6348f8eb5251c22e249f38e4c6ad8eb9817bd5bb3a6d0"
+    },
+    {
+      "bytes": 61,
+      "path": ".gitignore",
+      "sha256": "9a1c3cbf570fe348b46e34186a1165a28e5a68246804ea2babdb6c5205becb4f"
+    },
+    {
+      "bytes": 294,
+      "path": ".pre-commit-config.yaml",
+      "sha256": "db8ced5bfa9827805f041b42a0d1c06f82299afae704a51eca6895265acdc95c"
+    },
+    {
+      "bytes": 277,
+      "path": "Dockerfile",
+      "sha256": "e25d51a182d01bb1f84d711dc2ea62920e3b71e28bda284eb2babd3c743ea51c"
+    },
+    {
+      "bytes": 393,
+      "path": "LICENSE",
+      "sha256": "757b94450c7c1ab5489b6afae17f9a3a490dd3c7e0172585ad271fc0c50ac267"
+    },
+    {
+      "bytes": 1825,
+      "path": "README.md",
+      "sha256": "dc008a8b6a70c4e47a66d339590d8a93f997bc4477c4d66696b41c7c52d1d9ba"
+    },
+    {
+      "bytes": 30103,
+      "path": "claim_to_code.json",
+      "sha256": "fa971a4b0c2622d2fabd28dddf3080244a211811ac0d2be2c12e6e7274e51ad6"
+    },
+    {
+      "bytes": 2033,
+      "path": "code/checks/test_capacity.py",
+      "sha256": "2ed7c4f6f48b3abffe24c2f8d6e69a81eb990abb004ceeea8434eabfbbed50e7"
+    },
+    {
+      "bytes": 341,
+      "path": "code/design/analysis.yaml",
+      "sha256": "f5c498df352e2dd3243d9b14efe9c8a70ba4a81070f579477e7bcd6effdcf2d7"
+    },
+    {
+      "bytes": 325,
+      "path": "code/design/planning.csv",
+      "sha256": "a9bf48c71370f5a598aec4e8b2498778415748ff88bea04edcea93c0627dbae2"
+    },
+    {
+      "bytes": 583,
+      "path": "code/design/table6.json",
+      "sha256": "afe39e1525706ea040460e1004ea6ab5d15bb1c47ad232edc23e7ed3fcd11870"
+    },
+    {
+      "bytes": 166,
+      "path": "code/ted_bsv/__init__.py",
+      "sha256": "973132069b08d68bf9efeb5266acdecb725f3367cc0fa488c6a1721f1574f77b"
+    },
+    {
+      "bytes": 8661,
+      "path": "code/ted_bsv/__main__.py",
+      "sha256": "c77f4c2a07925e43e46343930da79bdac292a0c43547e097fc94a9e01559fd7c"
+    },
+    {
+      "bytes": 6348,
+      "path": "code/ted_bsv/archive.py",
+      "sha256": "bfefd2134741a9e3aaf0a2576fec40a160be9de39b3257943eef1359637be82b"
+    },
+    {
+      "bytes": 11589,
+      "path": "code/ted_bsv/audit.py",
+      "sha256": "550aa91a1ca1afd36544eb4b76c503b895c90fa0806667d22a70aa70241df29e"
+    },
+    {
+      "bytes": 4673,
+      "path": "code/ted_bsv/capacity.py",
+      "sha256": "ee5942d80d78a6d0622aa9fa6cb8f85f4cfbfd36d72cb7e7cd65e22fdf63d9ed"
+    },
+    {
+      "bytes": 12363,
+      "path": "code/ted_bsv/comparisons.py",
+      "sha256": "8295535509a5a7aab6855424f95ac10e56baf017ec703a64e2de3f8d3f4e4776"
+    },
+    {
+      "bytes": 7065,
+      "path": "code/ted_bsv/contrasts.py",
+      "sha256": "6be552b62fa5f277030708e335d1f34d03b9ab4d0a4d577e2e6267e35adaca50"
+    },
+    {
+      "bytes": 3960,
+      "path": "code/ted_bsv/diagnostics.py",
+      "sha256": "754172c45d3fd9505823c75bebac3a74432da3ceb193ed06852741c9dd1bd130"
+    },
+    {
+      "bytes": 7231,
+      "path": "code/ted_bsv/endpoints.py",
+      "sha256": "32e33d96bfaeb260cea98bb5a8b72f0db5ecfc95d556b6da3ccb48aa0a547c05"
+    },
+    {
+      "bytes": 6644,
+      "path": "code/ted_bsv/estimation.py",
+      "sha256": "3d2a3d53b3bc4c5996dbf68bbb867c559129397d240a253575b67e4476bb4bab"
+    },
+    {
+      "bytes": 3940,
+      "path": "code/ted_bsv/forms.py",
+      "sha256": "2c1189dd01f357fcb8f547ca9bf2eb3ff8065c7aa82cffea4b0f3f203cb3e147"
+    },
+    {
+      "bytes": 8463,
+      "path": "code/ted_bsv/governance.py",
+      "sha256": "1334a4766b16c1487027cab0b35fa48af63e137364fa155f3c0775863da73f07"
+    },
+    {
+      "bytes": 4809,
+      "path": "code/ted_bsv/lockbook.py",
+      "sha256": "0c883936cad7551ae78aa9ab8c54fc79276cd2fd92f362eb436932a959a9fdb2"
+    },
+    {
+      "bytes": 6754,
+      "path": "code/ted_bsv/missingness.py",
+      "sha256": "7fe4c84dc372cd0eb4daedaf9f67b5f56a98bbed3b99839239452269ce3109df"
+    },
+    {
+      "bytes": 13026,
+      "path": "code/ted_bsv/oversight.py",
+      "sha256": "b29ef6cbe25a1303a827e66e026a6d41c7b66f5d11ab998d7ddf0b91d52e78dc"
+    },
+    {
+      "bytes": 3403,
+      "path": "code/ted_bsv/parallel.py",
+      "sha256": "981bf5c1d77d50134c0d210133da99b460a3c01cb6b1bedc5665a4e8afde67c0"
+    },
+    {
+      "bytes": 9746,
+      "path": "code/ted_bsv/predictors.py",
+      "sha256": "bb42a6fb9a3f7b260f16c6c6571c4c9ef2d459c79772d06b3f69340888465577"
+    },
+    {
+      "bytes": 4435,
+      "path": "code/ted_bsv/profiles.py",
+      "sha256": "7416e5284988fa1dce94939ef7333c88e4f2480b507f12d416dbdc01135bf6bb"
+    },
+    {
+      "bytes": 7231,
+      "path": "code/ted_bsv/reconciliation.py",
+      "sha256": "5391ad6666dee2523c568e906a015e2a862c69d61184a1d5813d14cafa309e08"
+    },
+    {
+      "bytes": 10138,
+      "path": "code/ted_bsv/records.py",
+      "sha256": "341c79706b89988e4655591a84bd1d97587908b03827695cd6633bbc1924603b"
+    },
+    {
+      "bytes": 5680,
+      "path": "code/ted_bsv/review_limits.py",
+      "sha256": "dd0124cb8964c466391e32dda3005d0be310e1d6ceaf258ed55c3938e0557e49"
+    },
+    {
+      "bytes": 6903,
+      "path": "code/ted_bsv/scores.py",
+      "sha256": "29e3ee6b945e96db12b37eaabe2048510c403e14e0943d4c230ea4f9ca3b248e"
+    },
+    {
+      "bytes": 7700,
+      "path": "code/ted_bsv/shrinkage.py",
+      "sha256": "fd3522c4c5e47d59ea3736c4f5b462108f8dacaf1afec915cc5dfd877219f3e8"
+    },
+    {
+      "bytes": 5417,
+      "path": "code/ted_bsv/table6.py",
+      "sha256": "962bbc96d2d669ea80ff39b661002320e0f620eeb65e6ce524cd20dec48a98c0"
+    },
+    {
+      "bytes": 12260,
+      "path": "code/ted_bsv/trial.py",
+      "sha256": "d5ed337682cfff97ba2fefdaa2d27b3b800199b54f0c6942f4287515c29f8a98"
+    },
+    {
+      "bytes": 7899,
+      "path": "code/ted_bsv/validation.py",
+      "sha256": "42fe49319e78dcaef26e2041ff3513370451fe8d7cef49307904c2c98990bc58"
+    },
+    {
+      "bytes": 5734,
+      "path": "code/ted_bsv/visits.py",
+      "sha256": "c5ec0064a0b5d608fd1194449fa7b815e5e91677ba2a9b83e28f0bb5a42ebef1"
+    },
+    {
+      "bytes": 0,
+      "path": "dataset_urls.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 113,
+      "path": "environment.yml",
+      "sha256": "5e70a4eb68ee9c0fe598e0007038ec1012a7e6ceff0e2bb8ce03fd22bf7f7a94"
+    },
+    {
+      "bytes": 631,
+      "path": "pyproject.toml",
+      "sha256": "00e5cad88519e17117be66e5e588bb4f8aba9e16273f99e5ea4d240db99354b2"
+    },
+    {
+      "bytes": 153,
+      "path": "requirements.txt",
+      "sha256": "3b01918e97d95d92c3cb75305f65d02d516d043533799129fd96758adcb6aeae"
+    },
+    {
+      "bytes": 1754,
+      "path": "verification_report.json",
+      "sha256": "5a6bb4b260a8fa5cc17e8ab6f2386f4d48b607b4723570b3af0d126959907cc2"
+    }
+  ],
+  "review": {
+    "counts": {
+      "code/checks": {
+        "files": 1,
+        "lines_with_identifiers_or_values": 48,
+        "nonempty_lines": 51
+      },
+      "code/ted_bsv": {
+        "files": 27,
+        "lines_with_identifiers_or_values": 4595,
+        "nonempty_lines": 4929
+      }
+    },
+    "dataset_links": 0,
+    "issues": {
+      "broken_mappings": [],
+      "duplicate_function_bodies": [],
+      "implementation": {},
+      "repeated_ten_line_blocks": [],
+      "source_and_privacy_patterns": {},
+      "unreferenced_modules": []
+    },
+    "mapping": {
+      "claims": 33,
+      "symbol_references": 155,
+      "unresolved": []
+    },
+    "status": "PASS"
+  },
+  "scope": "Relative files excluding this inventory and local build caches",
+  "source_sha256": "514ed18265d7159764ee342df6642f10355c6249cf525031fa1a7cdcfdd8286c",
+  "title": "Robotic orbital decompression with embodied AI to preserve binocular vision in thyroid eye disease",
+  "verification": "PARTIALLY_VERIFIED"
+}

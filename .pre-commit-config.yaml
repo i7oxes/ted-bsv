@@ -1,0 +1,13 @@
+repos:
+  - repo: local
+    hooks:
+      - id: lint
+        name: Ruff
+        language: system
+        entry: ruff check
+        types: [python]
+      - id: verify
+        name: Protocol regression tests
+        language: system
+        entry: python -m pytest -q
+        pass_filenames: false

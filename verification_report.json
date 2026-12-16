@@ -1,0 +1,66 @@
+{
+  "claim_map_sha256": "fa971a4b0c2622d2fabd28dddf3080244a211811ac0d2be2c12e6e7274e51ad6",
+  "execution": {
+    "formatting": "PASS",
+    "import_order": "PASS",
+    "ruff": "PASS",
+    "strict_typing": "PASS",
+    "tests": {
+      "functions": [
+        "test_proposition",
+        "test_registered_inputs",
+        "test_table_six"
+      ],
+      "passed": 10,
+      "status": "PASS"
+    }
+  },
+  "limits": [
+    {
+      "item": "Participant-level model development and trial analysis",
+      "reason": "No authorised participant dataset accompanies this protocol.",
+      "status": "BLOCKED"
+    },
+    {
+      "item": "Direct comparison with Supplementary Code S1",
+      "reason": "The reviewer material is separate from the manuscript.",
+      "status": "BLOCKED"
+    },
+    {
+      "item": "Clinical, bench and reader studies",
+      "reason": "Study observations are outside the supplied material.",
+      "status": "NOT_RUN"
+    }
+  ],
+  "paper_review": {
+    "capacity": {
+      "assessable_per_arm": 345,
+      "available": 768,
+      "per_arm": 384
+    },
+    "claims_with_numerical_tests": [
+      "published_inputs",
+      "event_size",
+      "eq1",
+      "minimum"
+    ],
+    "csv_agreement": "PASS",
+    "feasible_scenarios": 2,
+    "locations": [
+      "Section 3.9",
+      "Equation 1",
+      "Table 6",
+      "Appendix A, Proposition 1"
+    ],
+    "table_6": {
+      "design": "protocol",
+      "inputs_compared": 40,
+      "outputs_compared": 32,
+      "rows": 8,
+      "status": "PASS"
+    }
+  },
+  "scope": "Protocol planning calculations and package checks. The protocol reports no participant-level data.",
+  "source_sha256": "514ed18265d7159764ee342df6642f10355c6249cf525031fa1a7cdcfdd8286c",
+  "status": "PARTIALLY_VERIFIED"
+}

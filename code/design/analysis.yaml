@@ -1,0 +1,16 @@
+engineering:
+  seed: 2718
+  folds: 5
+  penalties: [0.001, 0.01, 0.1, 1.0]
+  iterations: 80
+  tolerance: 1.0e-9
+  bootstrap: 2000
+  bins: 10
+  sweeps: 10
+  odds_grid: [1.0, 1.25, 1.5, 2.0, 3.0, 5.0]
+  loss_grid_mm: [0.0, 0.1, 0.25, 0.5, 1.0]
+review:
+  external_centre: null
+  temporal_start: null
+  margin_mm: null
+  activation_minimum: null

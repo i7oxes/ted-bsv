@@ -1,0 +1,7 @@
+*.pyc
+__pycache__/
+.*_cache/
+build/
+*.egg-info/
+*.pt
+*.jsonl

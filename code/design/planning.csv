@@ -1,0 +1,9 @@
+scenario,control,assisted,margin,sd,difference
+Base case,0.30,0.18,0.5,1.5,0
+Smaller benefit,0.30,0.20,0.5,1.5,0
+Lower risk,0.20,0.12,0.5,1.5,0
+Tighter margin,0.30,0.18,0.4,1.5,0
+Less reduction,0.30,0.18,0.5,1.5,-0.1
+Greater variation,0.30,0.18,0.5,1.8,0
+Intermediate risk,0.25,0.15,0.5,1.5,0
+Lowest risk,0.15,0.08,0.5,1.5,0

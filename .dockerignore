@@ -1,0 +1,7 @@
+**
+!requirements.txt
+!pyproject.toml
+!code/
+!code/**
+**/*.jsonl
+**/*.pt

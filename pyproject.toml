@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ted-bsv"
+version = "0.1.0"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["code"]
+include = ["ted_bsv*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["code"]
+testpaths = ["code/checks"]
+addopts = "-p no:cacheprovider"
+
+[tool.mypy]
+strict = true
+[[tool.mypy.overrides]]
+module = ["scipy.*"]
+ignore_missing_imports = true
+
+[tool.isort]
+profile = "black"
+src_paths = ["code"]
+[tool.ruff]
+target-version = "py312"
